@@ -1,6 +1,10 @@
-# 🤖 Gesture Vending Machine
+# 🤖 Gesture Vending Machine - Frontend
 
-A touch-free vending machine system powered by AI hand gesture recognition. Customers can browse and purchase products using hand gestures, while admins manage inventory through a secure dashboard.
+A touch-free vending machine system powered by AI hand gesture recognition. This is the **React frontend** for the gesture vending machine application.
+
+## 🔗 Related Repositories
+- **Frontend:** https://github.com/ratneshraja/gesture-vending-frontend
+- **Backend:** https://github.com/ratneshraja/gesture-vending
 
 ---
 
@@ -38,7 +42,6 @@ A touch-free vending machine system powered by AI hand gesture recognition. Cust
 
 ## 🛠️ Tech Stack
 
-### Frontend
 | Technology | Purpose |
 |---|---|
 | React 19 | UI framework |
@@ -47,78 +50,19 @@ A touch-free vending machine system powered by AI hand gesture recognition. Cust
 | MediaPipe Tasks Vision | Hand gesture detection |
 | TensorFlow.js | ML model runtime |
 
-### Backend
-| Technology | Purpose |
-|---|---|
-| Spring Boot 3 | REST API framework |
-| Spring Security | Authentication & authorization |
-| JWT (jjwt) | Token-based auth |
-| Spring Data JPA | Database ORM |
-| MySQL | Relational database |
-| Hibernate | ORM implementation |
-| Lombok | Boilerplate reduction |
-
 ---
 
 ## ⚙️ Setup & Installation
 
 ### Prerequisites
 - Node.js 18+
-- Java 17+
-- MySQL 8+
-- Maven 3.8+
+- Backend running on `http://localhost:8080`
 
----
-
-### Backend Setup
+### Steps
 
 **1. Clone the repository**
 ```bash
-git clone https://ratneshraja/gesture-vending.git
-cd gesture-vending
-```
-
-**2. Configure database**
-
-Create a MySQL database (auto-created on first run):
-```sql
-CREATE DATABASE gesture_vending;
-```
-
-**3. Configure `application.yml`**
-```yaml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/gesture_vending?createDatabaseIfNotExist=true
-    username: your_mysql_username
-    password: your_mysql_password
-```
-
-**4. Set JWT secret environment variable**
-```bash
-# Windows
-set JWT_SECRET=your-strong-secret-key-at-least-32-characters
-
-# Linux/Mac
-export JWT_SECRET=your-strong-secret-key-at-least-32-characters
-```
-
-**5. Run the backend**
-```bash
-cd gesture-vending
-./mvnw spring-boot:run
-```
-
-Backend runs on `http://localhost:8080`
-
-> ✅ Admin user is auto-created on first startup: `admin` / `admin123`
-
----
-
-### Frontend Setup
-
-**1. Navigate to frontend**
-```bash
+git clone https://github.com/ratneshraja/gesture-vending-frontend.git
 cd gesture-vending-frontend
 ```
 
@@ -134,48 +78,7 @@ npm start
 
 Frontend runs on `http://localhost:3000`
 
----
-
-## 🔑 Admin Access
-
-| Field | Value |
-|---|---|
-| URL | `http://localhost:3000/admin/login` |
-| Username | `admin` |
-| Password | `admin123` |
-
----
-
-## 📡 API Endpoints
-
-### Auth
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| POST | `/api/auth/login` | Admin login | No |
-
-### Products
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| GET | `/api/products` | Get all products | No |
-| GET | `/api/products/{id}` | Get product by ID | No |
-| GET | `/api/products/category/{id}` | Get products by category | No |
-| POST | `/api/products` | Create product | No |
-| PUT | `/api/products/{id}` | Update product price | No |
-| PUT | `/api/products/{id}/restock` | Restock product | No |
-| DELETE | `/api/products/{id}` | Delete product | No |
-
-### Categories
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| GET | `/api/categories` | Get all categories | No |
-| POST | `/api/categories` | Create category | No |
-| DELETE | `/api/categories/{id}` | Delete category | No |
-
-### Orders
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| GET | `/api/orders` | Get all orders | No |
-| POST | `/api/orders` | Place order | No |
+> ✅ Make sure the backend is running before starting the frontend
 
 ---
 
@@ -190,47 +93,40 @@ Frontend runs on `http://localhost:3000`
 
 ---
 
-## 📁 Project Structure
+## 🔑 Admin Access
 
-```
-gesture-vending/                  # Spring Boot Backend
-├── src/main/java/com/example/gesture_vending/
-│   ├── controller/               # REST controllers
-│   ├── dto/                      # Data Transfer Objects
-│   ├── exception/                # Global exception handler
-│   ├── model/                    # JPA entities
-│   ├── repository/               # Spring Data repositories
-│   ├── security/                 # JWT auth filter & config
-│   └── service/                  # Business logic
-└── src/main/resources/
-    └── application.yml           # App configuration
-
-gesture-vending-frontend/         # React Frontend
-├── src/
-│   ├── api/                      # Axios API client
-│   ├── components/               # Reusable components
-│   ├── contexts/                 # Auth, Cart, Gesture contexts
-│   ├── hooks/                    # Custom hooks
-│   └── pages/
-│       ├── admin/                # Admin dashboard & login
-│       └── ...                   # Customer pages
-```
+| Field | Value |
+|---|---|
+| URL | `http://localhost:3000/admin/login` |
+| Username | `admin` |
+| Password | `admin123` |
 
 ---
 
-## 🔒 Security
+## 📁 Project Structure
 
-- JWT tokens expire after **24 hours**
-- Passwords stored as **BCrypt** hashed values
-- JWT secret loaded from **environment variable** in production
-- Token expiry auto-redirects to login page
+```
+src/
+├── api/              # Axios API client
+├── components/       # Reusable components (Toast, Skeleton)
+├── contexts/         # Auth, Cart, Gesture contexts
+├── hooks/            # Custom hooks
+└── pages/
+    ├── admin/        # Admin dashboard & login
+    ├── Cart.js
+    ├── Categories.js
+    ├── Home.js
+    ├── ItemDetail.js
+    ├── Login.js
+    ├── Products.js
+    └── Transaction.js
+```
 
 ---
 
 ## 👨‍💻 Author
 
 **Ratnesh Raja**
-Full Stack Developer
 [GitHub](https://github.com/ratneshraja)
 
 ---
