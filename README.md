@@ -1,70 +1,240 @@
-# Getting Started with Create React App
+# 🤖 Gesture Vending Machine
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A touch-free vending machine system powered by AI hand gesture recognition. Customers can browse and purchase products using hand gestures, while admins manage inventory through a secure dashboard.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
 
-### `npm start`
+### Home Page
+> Touch-free shopping powered by AI gestures
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Customer Flow
+| Categories | Products | Item Detail | Cart |
+|---|---|---|---|
+| Browse categories | View products | Add to cart | Checkout |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Admin Dashboard
+> Manage products, categories and orders with real-time stats
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Features
 
-### `npm run build`
+### Customer
+- ✅ Browse product categories
+- ✅ View products with stock and price
+- ✅ Add items to cart with quantity control
+- ✅ Checkout and place orders
+- ✅ Touch-free navigation using hand gestures (Point, Peace, Fist, Open)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Admin
+- ✅ Secure login with JWT authentication
+- ✅ Overview dashboard with total orders, revenue, products, low stock alerts
+- ✅ Add, update price, restock and delete products
+- ✅ Add and delete categories
+- ✅ View all orders with status and timestamp
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠️ Tech Stack
 
-### `npm run eject`
+### Frontend
+| Technology | Purpose |
+|---|---|
+| React 19 | UI framework |
+| React Router v7 | Client-side routing |
+| Axios | HTTP client |
+| MediaPipe Tasks Vision | Hand gesture detection |
+| TensorFlow.js | ML model runtime |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Backend
+| Technology | Purpose |
+|---|---|
+| Spring Boot 3 | REST API framework |
+| Spring Security | Authentication & authorization |
+| JWT (jjwt) | Token-based auth |
+| Spring Data JPA | Database ORM |
+| MySQL | Relational database |
+| Hibernate | ORM implementation |
+| Lombok | Boilerplate reduction |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚙️ Setup & Installation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Prerequisites
+- Node.js 18+
+- Java 17+
+- MySQL 8+
+- Maven 3.8+
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Backend Setup
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**1. Clone the repository**
+```bash
+git clone https://ratneshraja/gesture-vending.git
+cd gesture-vending
+```
 
-### Code Splitting
+**2. Configure database**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Create a MySQL database (auto-created on first run):
+```sql
+CREATE DATABASE gesture_vending;
+```
 
-### Analyzing the Bundle Size
+**3. Configure `application.yml`**
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/gesture_vending?createDatabaseIfNotExist=true
+    username: your_mysql_username
+    password: your_mysql_password
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**4. Set JWT secret environment variable**
+```bash
+# Windows
+set JWT_SECRET=your-strong-secret-key-at-least-32-characters
 
-### Making a Progressive Web App
+# Linux/Mac
+export JWT_SECRET=your-strong-secret-key-at-least-32-characters
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**5. Run the backend**
+```bash
+cd gesture-vending
+./mvnw spring-boot:run
+```
 
-### Advanced Configuration
+Backend runs on `http://localhost:8080`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+> ✅ Admin user is auto-created on first startup: `admin` / `admin123`
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Frontend Setup
 
-### `npm run build` fails to minify
+**1. Navigate to frontend**
+```bash
+cd gesture-vending-frontend
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**2. Install dependencies**
+```bash
+npm install
+```
+
+**3. Start the development server**
+```bash
+npm start
+```
+
+Frontend runs on `http://localhost:3000`
+
+---
+
+## 🔑 Admin Access
+
+| Field | Value |
+|---|---|
+| URL | `http://localhost:3000/admin/login` |
+| Username | `admin` |
+| Password | `admin123` |
+
+---
+
+## 📡 API Endpoints
+
+### Auth
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| POST | `/api/auth/login` | Admin login | No |
+
+### Products
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/products` | Get all products | No |
+| GET | `/api/products/{id}` | Get product by ID | No |
+| GET | `/api/products/category/{id}` | Get products by category | No |
+| POST | `/api/products` | Create product | No |
+| PUT | `/api/products/{id}` | Update product price | No |
+| PUT | `/api/products/{id}/restock` | Restock product | No |
+| DELETE | `/api/products/{id}` | Delete product | No |
+
+### Categories
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/categories` | Get all categories | No |
+| POST | `/api/categories` | Create category | No |
+| DELETE | `/api/categories/{id}` | Delete category | No |
+
+### Orders
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/orders` | Get all orders | No |
+| POST | `/api/orders` | Place order | No |
+
+---
+
+## 🤚 Gesture Controls
+
+| Gesture | Action |
+|---|---|
+| ☝️ Point (hold 2s) | Next item |
+| ✌️ Peace (hold 2s) | Confirm / Add to cart |
+| ✊ Fist (hold 2s) | Confirm |
+| 🖐️ Open (hold 2s) | Go back |
+
+---
+
+## 📁 Project Structure
+
+```
+gesture-vending/                  # Spring Boot Backend
+├── src/main/java/com/example/gesture_vending/
+│   ├── controller/               # REST controllers
+│   ├── dto/                      # Data Transfer Objects
+│   ├── exception/                # Global exception handler
+│   ├── model/                    # JPA entities
+│   ├── repository/               # Spring Data repositories
+│   ├── security/                 # JWT auth filter & config
+│   └── service/                  # Business logic
+└── src/main/resources/
+    └── application.yml           # App configuration
+
+gesture-vending-frontend/         # React Frontend
+├── src/
+│   ├── api/                      # Axios API client
+│   ├── components/               # Reusable components
+│   ├── contexts/                 # Auth, Cart, Gesture contexts
+│   ├── hooks/                    # Custom hooks
+│   └── pages/
+│       ├── admin/                # Admin dashboard & login
+│       └── ...                   # Customer pages
+```
+
+---
+
+## 🔒 Security
+
+- JWT tokens expire after **24 hours**
+- Passwords stored as **BCrypt** hashed values
+- JWT secret loaded from **environment variable** in production
+- Token expiry auto-redirects to login page
+
+---
+
+## 👨‍💻 Author
+
+**Ratnesh Raja**
+Full Stack Developer
+[GitHub](https://github.com/ratneshraja)
+
+---
+
+## 📄 License
+
+This project is built for educational purposes.
